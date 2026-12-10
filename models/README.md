@@ -1,6 +1,6 @@
-# PyTorch actual (12.2024) models
+# PyTorch actual (12.2026) models
 
-### yolov8s_aa11.pt / yolov11m_aa22.pt - mainstream general torso components model
+### yolov11m_aa24.pt - mainstream general torso components model
  
  0 - head   - anime pretty girl and not only <br>
  1 - bust   - torso part from collarbone center to pair of covered breasts <br>
@@ -32,25 +32,13 @@
 Note: <br>
 ~ furry heads are cartoon/art styled (not real animals) and trained solely on art images <br>
 ~ non-head torso compopents usually (except hip and jack) have SFW/NSFW adjacent oblect pair <br>
-~ upside-down or lying pose detection may work worse than for frontal ones due to training set bias <br>
 
+**aa24 : 26 classes several finetune iterations from aa22**
 **aa22 : 26 classes 90 epoches from yolov11m** - mAP50(B) = 0.995   , mAP50-95(B) = **0.96035** outstanding result ! seems to be overtrained a little bit <br>
 **aa11 : 26 classes 60 epoches from aa10**     - mAP50(B) = 0.99267 , mAP50-95(B) = 0.92463 <br>
 **aa10 : 26 classes 60 epoches from aa09**     - mAP50(B) = 0.99241 , mAP50-95(B) = 0.91478 <br>
 **aa09 : 26 classes 60 epoches from aa06**     - mAP50(B) = 0.9938  , mAP50-95(B) = 0.89652 <br>
 **aa06 : 24 classes 90 epoches from yolov8s**  - mAP50(B) = 0.98724 , mAP50-95(B) = 0.88405 <br>
-
-#### spinoff models (01.2024) yolov8n_as01.pt , yolov8m_as03.pt
-
-Training condition variations may break bottlenecks and pitfalls of a single model <br>
-Purging NSFW samples from train+val may exclude adjacent classes collision and make results publicly reproducible <br>
-Cross-model NMS implemented in database to get "the best of" results and feedback <br>
-
-**as03 : 26 classes 60 epoches from as02 , SFW subset**             - mAP50(B) = 0.98809 , mAP50-95(B) = **0.89445** <br>
-**as02 : 26 classes only 30 epoches from yolov8m , SFW subset**     - mAP50(B) = 0.98694 , mAP50-95(B) = 0.87958 <br>
-**as01 : 26 classes 80 epoches from yolov8n , SFW training subset** - mAP50(B) = 0.97806 , mAP50-95(B) = 0.85683 not effective, abandoned <br>
-
-NOTE : for ASxx models VAL samples **not included in TRAIN** whereas for AAxx models VAL samples are subset of TRAIN (unfair, I know) <br>
 
 ### Possible improvements
 
@@ -58,24 +46,24 @@ Planned classes: <br>
 ~ hrobot - robot mecha head, now often confused with hbird <br>
 
 Planned dataset improvements: <br>
-~ more lying and upside-down scenes <br>
-~ more obviously missed objects from BOORU CHARS <br>
 ~ more head closeups incl. furry muzzles <br>
+~ more obviously missed objects from BOORU CHARS <br>
 ~ careful feedback cleanup on each [workflow loop](../process/README.md#workflow-loop)
 
 Training variations (... oh, resources, my headache ...): <br>
-~ tune hyperparameters <br>
+~ tune / finetune hyperparameters <br>
 
-#### various hints
+#### Various hints
 
-SCALE training hyperparameter changed from 0.5 (default) to 0.6 to cover even bigger/smaller objects <br>
-all other training hyperparameter are defaults <br>
-yolo detect train data=E:\AAX\aax.yaml model=yolov8s.pt epochs=80 patience=20 imgsz=640 batch=16 workers=6 close_mosaic=10
+**PP and MM models (undocumented) intended to use over NSFW images, try it on your own risk ;-)**
 
-**PP models (undocumented) intended to use over NSFW images, try it on your own risk ;-)**
+Inspect [Ultralitics platform](https://platform.ultralytics.com/alexpua) for several last iterations' parameters and results.
+
+Search "BOORU YOLO" on Sukebei tracker (NSFW) to find training dataset snapshots and raw datasets.
 
 ### CHANGELOG
 
+(12.2026) yolov11m_aa24.pt - several finetune iterations using [Ultralitics platform](https://platform.ultralytics.com/alexpua) <br>
 (12.2024) yolov11m_aa22.pt - switch to actual YOLO version and Medium base model, maximum resources on training <br>
 (01.2024) yolov8s_aa11.pt , spinoff yolov8m_as03.pt - training data improvements, maximum resources on training <br>
 (12.2023) yolov8n_as01.pt and yolov8m_as02.pt - spinoffs started using (almost) SFW [training subset](https://hub.ultralytics.com/datasets/W1NNLLAb9HH7WvWj1nwP) <br>
