@@ -33,7 +33,7 @@ Note: <br>
 ~ furry heads are cartoon/art styled (not real animals) and trained solely on art images <br>
 ~ non-head torso compopents usually (except hip and jack) have SFW/NSFW adjacent oblect pair <br>
 
-**aa24 : 26 classes several finetune iterations from aa22**
+**aa24 : 26 classes several finetune iterations from aa22** <br>
 **aa22 : 26 classes 90 epoches from yolov11m** - mAP50(B) = 0.995   , mAP50-95(B) = **0.96035** outstanding result ! seems to be overtrained a little bit <br>
 **aa11 : 26 classes 60 epoches from aa10**     - mAP50(B) = 0.99267 , mAP50-95(B) = 0.92463 <br>
 **aa10 : 26 classes 60 epoches from aa09**     - mAP50(B) = 0.99241 , mAP50-95(B) = 0.91478 <br>
